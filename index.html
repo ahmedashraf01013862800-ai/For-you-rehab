@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For You, Rehab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@500;700&display=swap');
+:root{--pink:#ff75b5;--rose:#c94d83;--bg:#08070b;--muted:#c8b7c1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#321326 0,#100a13 42%,#050508 100%);color:#fff;font-family:Cairo, sans-serif;min-height:100vh;overflow-x:hidden}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:28px 18px;position:relative}.screen.active{display:flex}
+.panel{width:min(720px,100%);text-align:center;padding:34px 24px;border:1px solid #ffffff20;border-radius:28px;background:#ffffff09;backdrop-filter:blur(18px);box-shadow:0 20px 90px #0009}
+.kicker{letter-spacing:5px;color:#f4a6ca;font:12px 'Playfair Display';direction:ltr}.title{font:700 clamp(36px,8vw,76px) 'Playfair Display',serif;direction:ltr;color:#ffd5e8;text-shadow:0 0 28px #ff62aa88;margin:15px 0}
+p{color:#eadce4;line-height:2}.field{width:min(380px,100%);padding:15px 18px;border-radius:14px;border:1px solid #ff9dc866;background:#140d16;color:#fff;font:600 17px Cairo;text-align:center;outline:none}
+.btn{border:1px solid #ff9dc8a8;color:#fff;background:linear-gradient(120deg,#a92c68,#e85b9b);border-radius:999px;padding:13px 30px;font:700 15px Cairo;cursor:pointer;box-shadow:0 0 28px #ed4f9b45;transition:.25s;margin:10px}.btn:hover{transform:translateY(-3px);box-shadow:0 0 36px #ed4f9b88}
+.error{color:#ff9fc9;min-height:28px}.count{font:700 clamp(100px,26vw,230px) 'Playfair Display';direction:ltr;color:#fff;text-shadow:0 0 30px #ff55a5,0 0 90px #ff55a5;animation:zoom .9s ease both}
+@keyframes zoom{0%{transform:scale(.12);opacity:0}55%{transform:scale(1.22);opacity:1}100%{transform:scale(1)}}
+.typed{font-size:clamp(20px,5vw,36px);font-weight:700;line-height:1.9}.english{font:700 clamp(30px,8vw,64px) 'Playfair Display';direction:ltr;color:#ffacd1;text-shadow:0 0 24px #ff5aa6}
+.photo-wrap{width:min(560px,100%);height:auto;max-height:58vh;margin:18px auto;border-radius:22px;overflow:hidden;border:1px solid #ff9acb77;box-shadow:0 0 28px #f04d9a33;background:transparent;display:flex;align-items:center;justify-content:center}
+.photo-wrap img{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain;object-position:center;background:transparent;opacity:1;transition:opacity .38s ease;cursor:pointer}
+.photo-wrap img.fade-out{opacity:0}
+.photo-wrap img.fade-in{opacity:1}@keyframes appear{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+.caption{font-size:clamp(18px,4vw,25px);color:#ffe0ed;min-height:70px}
+.collage{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.collage img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:15px;border:1px solid #ff7db7;box-shadow:0 0 15px #ff5ba866}
+@media(max-width:600px){.collage{grid-template-columns:repeat(2,1fr)}}
+textarea{width:min(540px,100%);min-height:125px;resize:vertical;padding:15px;border-radius:16px;border:1px solid #ff9dc866;background:#140d16;color:white;font:16px Cairo}
+.tiles{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;direction:ltr;margin:25px auto;max-width:500px}
+.tile{width:54px;height:58px;border-radius:12px;background:#211323;border:1px solid #ff83b7;color:#ffd5e8;font:700 25px 'Playfair Display';cursor:pointer;box-shadow:0 0 14px #ff5ba844}
+.slots{display:flex;gap:8px;justify-content:center;direction:ltr;margin:22px}.slot{width:50px;height:56px;border:1px dashed #ff9bc6;border-radius:10px;font:700 22px 'Playfair Display';display:grid;place-items:center;color:#fff}
+.heart{position:absolute;color:#ff9dc8;opacity:.25;animation:float 8s infinite ease-in-out;font-size:24px}@keyframes float{50%{transform:translateY(-35px) rotate(18deg);opacity:.7}}
+.small{font-size:12px;color:#bbaab4}
+</style></head>
+<body>
+<audio id="music" src="song.m4a" preload="auto"></audio>
+<div class="heart" style="top:12%;left:9%">♥</div><div class="heart" style="top:70%;right:8%;animation-delay:2s">♥</div>
+<section id="login" class="screen active"><div class="panel"><div class="kicker">A PRIVATE LITTLE UNIVERSE</div><div class="title">For You, Rehab</div><p>في عالم صغير معمول مخصوص علشانك…</p><input id="pass" class="field" type="password" placeholder="Enter password: iloveyou" autocomplete="off"><br><button class="btn" onclick="start()">افتحي المفاجأة ♥</button><div id="err" class="error"></div><div class="small">A little story, made with love.</div></div></section>
+<section id="count" class="screen"><div class="count" id="num">5</div></section>
+<section id="intro" class="screen"><div class="panel"><div class="kicker">JUST FOR YOU</div><div class="typed" id="introText"></div><div class="english" id="nameText"></div><div class="small" id="timer">10</div></div></section>
+<section id="gallery" class="screen"><div class="panel"><div class="kicker">OUR LITTLE MOMENTS</div><div class="title" style="font-size:42px">A little about you</div><div class="photo-wrap"><img id="photo" src="photo1.jpeg" alt="Rehab"></div><div class="caption" id="caption"></div><div><button class="btn" id="nextPhoto" onclick="nextPhoto()">NEXT →</button></div></div></section>
+<section id="allphotos" class="screen"><div class="panel"><div class="kicker">EVERY DETAIL IS SPECIAL</div><div class="title" style="font-size:44px">For You, Rehab</div><div class="collage" id="collage"></div><p>لو حبيتي تسيبيلي رسالة، هتلاقيلها مكان هنا ♥</p><textarea id="message" placeholder="اكتبيلي اللي في قلبك..."></textarea><br><button class="btn" onclick="saveMessage()">Send a little note ♥</button><div id="saved" class="small"></div><button class="btn" onclick="show('puzzle')">NEXT →</button></div></section>
+<section id="puzzle" class="screen"><div class="panel"><div class="kicker">ONE LAST LITTLE GAME</div><div class="title" style="font-size:42px">Put the letters together</div><p style="font-size:clamp(22px,5vw,32px);font-weight:700;color:#ffd5e8">فاكرة الباسورد؟ اكتبيه</p><p>اختاري الحروف بالترتيب علشان تكملي الجملة ♥</p><div class="slots" id="slots"></div><div class="tiles" id="tiles"></div><div id="puzzleMsg" class="small"></div><button class="btn" onclick="resetPuzzle()">Reset</button></div></section>
+<section id="final" class="screen"><div class="panel"><div class="kicker">FROM MY HEART TO YOU</div><div class="english">I LOVE YOU</div><div class="title" style="font-size:42px">Rehab ♥</div><p class="typed">أنا بجد حبيت وجودك في حياتي لدرجة إني ممكن أعمل أي حاجة عشانك.</p><div class="small">You make ordinary moments feel special.</div></div></section>
+<script>
+const messages=[
+"أول مرة أحس بجمالك كانت من أول مرة شوفتك.",
+"ضحكتك قادرة تخلي أي يوم عادي يبقى أحلى يوم.",
+"في عيونك حكاية حلوة كل مرة أحب أكتشفها.",
+"جمالك مش بس في ملامحك، ده في روحك كمان.",
+"أسلوبك في الكلام له سحره الخاص.",
+"كل تفصيلة فيكي ليها مكانة مختلفة عندي.",
+"وجودك بيضيف للحياة لون وبهجة.",
+"كل مرة بشوفك فيها بتأكد إنك مميزة."
+];
+let index=0;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function start(){if(document.getElementById('pass').value.trim().toLowerCase().replace(/\\s+/g,'')!=='iloveyou'){document.getElementById('err').textContent='جربي تاني يا ريهاب ♥';return}
+const audio=document.getElementById('music');audio.currentTime=0;audio.volume=.75;audio.play().catch(()=>{document.getElementById('err').textContent='اضغطي مرة تانية لتشغيل الأغنية ♥'});
+show('count');let n=5;document.getElementById('num').textContent=n;
+let t=setInterval(()=>{n--;document.getElementById('num').textContent=n;document.getElementById('num').style.animation='none';void document.getElementById('num').offsetWidth;document.getElementById('num').style.animation='zoom .9s ease both';if(n===0){clearInterval(t);setTimeout(intro,850)}},1000)}
+function intro(){show('intro');document.getElementById('timer').textContent='';type('introText','عايز أوريكي حاجة مختلفة لاسم أنا بحبه',55,()=>{type('nameText','For You, Rehab',115,()=>{let n=5;document.getElementById('timer').textContent=n;let t=setInterval(()=>{n--;document.getElementById('timer').textContent=n;if(n<=0){clearInterval(t);showGallery()}},1000)})})}
+function type(id,str,speed,done){let el=document.getElementById(id);el.textContent='';let i=0;let t=setInterval(()=>{el.textContent+=str[i++]||'';if(i>=str.length){clearInterval(t);if(done)done()}},speed)}
+function showGallery(){index=0;renderPhoto();show('gallery')}
+let changingPhoto=false;
+function renderPhoto(){const im=document.getElementById('photo');im.src='photo'+(index+1)+'.jpeg';im.classList.remove('fade-out');document.getElementById('caption').textContent=messages[index];document.getElementById('nextPhoto').textContent=index===7?'VIEW ALL PHOTOS →':'NEXT →'}
+function advancePhoto(){if(changingPhoto)return;if(index<7){changingPhoto=true;const im=document.getElementById('photo');const nextIndex=index+1;const nextSrc='photo'+(nextIndex+1)+'.jpeg';const preload=new Image();im.classList.add('fade-out');preload.onload=()=>{setTimeout(()=>{index=nextIndex;im.src=nextSrc;document.getElementById('caption').textContent=messages[index];document.getElementById('nextPhoto').textContent=index===7?'VIEW ALL PHOTOS →':'NEXT →';requestAnimationFrame(()=>im.classList.remove('fade-out'));setTimeout(()=>{changingPhoto=false},420)},400)};preload.onerror=()=>{changingPhoto=false;im.classList.remove('fade-out')};preload.src=nextSrc}else{document.getElementById('collage').innerHTML='';for(let i=1;i<=8;i++){let im=document.createElement('img');im.src='photo'+i+'.jpeg';document.getElementById('collage').appendChild(im)}show('allphotos')}}
+function nextPhoto(){advancePhoto()}
+function saveMessage(){let m=document.getElementById('message').value.trim();if(!m)return;let arr=JSON.parse(localStorage.getItem('rehabNotes')||'[]');arr.push({text:m,date:new Date().toLocaleString()});localStorage.setItem('rehabNotes',JSON.stringify(arr));document.getElementById('saved').textContent='اتحفظت الرسالة على الجهاز ده ♥';document.getElementById('message').value=''}
+const answer='ILOVEYOU';let picked='';
+function renderPuzzle(){document.getElementById('slots').innerHTML='';for(let i=0;i<answer.length;i++){let s=document.createElement('div');s.className='slot';s.textContent=picked[i]||'';document.getElementById('slots').appendChild(s)}
+let letters=['L','O','I','V','E','Y','U','A','R','S','T','N','M','D','P'];letters.sort(()=>Math.random()-.5);document.getElementById('tiles').innerHTML='';letters.forEach(ch=>{let b=document.createElement('button');b.className='tile';b.textContent=ch;b.onclick=()=>{if(picked.length<answer.length){picked+=ch;renderSlotsOnly();if(picked===answer){document.getElementById('puzzleMsg').textContent='You did it ♥';setTimeout(()=>show('final'),1100)}else if(!answer.startsWith(picked)){document.getElementById('puzzleMsg').textContent='قربتي! جربي تاني';setTimeout(resetPuzzle,700)}}};document.getElementById('tiles').appendChild(b)})}
+function renderSlotsOnly(){[...document.querySelectorAll('.slot')].forEach((s,i)=>s.textContent=picked[i]||'')}
+function resetPuzzle(){picked='';document.getElementById('puzzleMsg').textContent='';renderPuzzle()}
+renderPuzzle();
+</script></body></html>
